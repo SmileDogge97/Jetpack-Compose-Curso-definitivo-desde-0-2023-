@@ -5,8 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -33,10 +36,35 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MyBox("Android")
+                    MyColumn()
                 }
             }
         }
+    }
+}
+
+@Composable
+fun MyColumn(){
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.SpaceBetween) {
+        Text("Ejemplo1", modifier = Modifier
+            .background(Color.Red)
+            .fillMaxWidth()
+            .height(100.dp))
+        Text("Ejemplo1", modifier = Modifier
+            .background(Color.Red)
+            .fillMaxWidth()
+            .height(100.dp))
+        Text("Ejemplo1", modifier = Modifier
+            .background(Color.Red)
+            .fillMaxWidth()
+            .height(100.dp))
+        Text("Ejemplo1", modifier = Modifier
+            .background(Color.Red)
+            .fillMaxWidth()
+            .height(100.dp))
     }
 }
 
@@ -61,6 +89,6 @@ fun MyBox(name: String) {
 @Composable
 fun GreetingPreview() {
     JetpackComposeCatalogoTheme {
-        MyBox("Android")
+        MyColumn()
     }
 }
