@@ -13,26 +13,49 @@ import androidx.constraintlayout.compose.ConstraintLayout
 
 @Preview
 @Composable
-fun ConstraintExample1(){
+fun ConstraintExample1() {
     ConstraintLayout(modifier = Modifier.fillMaxSize()) {
 
-        val (boxRed, boxBlue, boxYellow, boxMagenta) = createRefs()
+        val (boxRed, boxBlue, boxYellow, boxMagenta, boxWhite) = createRefs()
 
-        Box(modifier = Modifier.size(125.dp).background(Color.Red).constrainAs(boxRed){
-            top.linkTo(parent.top)
-            start.linkTo(parent.start)
-            end.linkTo(parent.end)
-            bottom.linkTo(parent.bottom)
-        })
-        Box(modifier = Modifier.size(125.dp).background(Color.Blue).constrainAs(boxBlue){})
-        Box(modifier = Modifier.size(125.dp).background(Color.Yellow).constrainAs(boxYellow){
-            bottom.linkTo(boxRed.top)
-            end.linkTo(boxRed.start)
-        })
+        Box(modifier = Modifier
+            .size(125.dp)
+            .background(Color.Red)
+            .constrainAs(boxRed) {
+                top.linkTo(parent.top)
+                start.linkTo(parent.start)
+                end.linkTo(parent.end)
+                bottom.linkTo(parent.bottom)
+            })
+        Box(modifier = Modifier
+            .size(125.dp)
+            .background(Color.Blue)
+            .constrainAs(boxBlue) {
+                top.linkTo(boxRed.bottom)
+                start.linkTo(boxRed.end)
+            })
+        Box(modifier = Modifier
+            .size(125.dp)
+            .background(Color.Yellow)
+            .constrainAs(boxYellow) {
+                bottom.linkTo(boxRed.top)
+                end.linkTo(boxRed.start)
+            })
 
-        Box(modifier = Modifier.size(125.dp).background(Color.Magenta).constrainAs(boxMagenta){
-            bottom.linkTo(boxRed.top)
-            start.linkTo(boxRed.end)
-        })
+        Box(modifier = Modifier
+            .size(125.dp)
+            .background(Color.Magenta)
+            .constrainAs(boxMagenta) {
+                bottom.linkTo(boxRed.top)
+                start.linkTo(boxRed.end)
+            })
+
+        Box(modifier = Modifier
+            .size(125.dp)
+            .background(Color.White)
+            .constrainAs(boxWhite) {
+                top.linkTo(boxRed.bottom)
+                end.linkTo(boxRed.start)
+            })
     }
 }
