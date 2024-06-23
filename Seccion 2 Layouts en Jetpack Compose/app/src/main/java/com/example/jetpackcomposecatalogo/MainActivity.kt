@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MyComplexLayout()
+                    RetoFilasColumnasCajas()
                 }
             }
         }
@@ -79,6 +79,46 @@ fun MyComplexLayout(){
                 .weight(1f)
                 .background(Color.Magenta)){
 
+        }
+    }
+}
+
+@Composable
+fun RetoFilasColumnasCajas(){
+    Column(Modifier.fillMaxSize()) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .weight(1f)
+                .background(Color.Cyan), contentAlignment = Alignment.Center){
+            Text(text = "Ejemplo1")
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .weight(1f)){
+            Box(modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .background(Color.Red), contentAlignment = Alignment.Center
+            ){
+                Text(text = "Ejemplo 2")
+            }
+            Box(modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .background(Color.Green), contentAlignment = Alignment.Center
+            ){
+                Text(text = "Ejemplo 3")
+            }
+        }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .background(Color.Magenta), contentAlignment = Alignment.BottomCenter
+        ){
+            Text(text = "Ejemplo 4")
         }
     }
 }
@@ -146,6 +186,6 @@ fun MyBox(name: String) {
 @Composable
 fun GreetingPreview() {
     JetpackComposeCatalogoTheme {
-        MyComplexLayout()
+        RetoFilasColumnasCajas()
     }
 }
