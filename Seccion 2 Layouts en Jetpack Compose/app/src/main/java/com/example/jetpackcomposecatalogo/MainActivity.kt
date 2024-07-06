@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MyStateExample(){
 
-    var counter = remember {mutableStateOf(0)}
+    var counter = rememberSaveable {mutableStateOf(0)}
 
     Column(Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -65,7 +65,7 @@ fun MyStateExample(){
         Button(onClick = { counter.value += 1}) {
             Text(text = "Pulsar")
         }
-        Text(text = "He sido pulsado 0 veces")
+        Text(text = "He sido pulsado ${counter.value} veces")
     }
 }
 
