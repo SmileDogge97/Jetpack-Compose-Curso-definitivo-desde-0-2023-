@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MyStateExample(){
 
-    val counter by rememberSaveable {mutableStateOf(0)}
+    var counter by rememberSaveable {mutableStateOf(0)}
 
     Column(Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
