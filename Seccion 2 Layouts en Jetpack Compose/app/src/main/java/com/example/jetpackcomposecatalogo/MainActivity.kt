@@ -33,10 +33,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Device
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.jetpackcomposecatalogo.ui.theme.JetpackComposeCatalogoTheme
 
 class MainActivity : ComponentActivity() {
@@ -48,174 +53,44 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MyStateExample()
+                    MyText()
                 }
             }
         }
     }
 }
 
-@Composable
-fun MyStateExample(){
-
-    var counter by rememberSaveable {mutableStateOf(0)}
-
-    Column(Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-        Button(onClick = { counter += 1}) {
-            Text(text = "Pulsar")
-        }
-        Text(text = "He sido pulsado $counter veces")
-    }
-}
-
-@Composable
-fun MyComplexLayout(){
-    Column(Modifier.fillMaxSize()) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .background(Color.Cyan)){
-
-        }
-        MySpacer(size = 30)
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .weight(1f)){
-            Box(modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .background(Color.Red))
-            Box(modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .background(Color.Green), contentAlignment = Alignment.Center){
-                Text(text = "Hola soy AristiDEVS")
-            }
-        }
-        MySpacer(size = 30)
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .background(Color.Magenta)){
-
-        }
-    }
-}
-
-@Composable
-fun MySpacer(size:Int){
-    Spacer(modifier = Modifier.height(size.dp))
-}
-
-@Composable
-fun RetoFilasColumnasCajas(){
-    Column(Modifier.fillMaxSize()) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .weight(1f)
-                .background(Color.Cyan), contentAlignment = Alignment.Center){
-            Text(text = "Ejemplo1")
-        }
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .weight(1f)){
-            Box(modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .background(Color.Red), contentAlignment = Alignment.Center
-            ){
-                Text(text = "Ejemplo 2")
-            }
-            Box(modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .background(Color.Green), contentAlignment = Alignment.Center
-            ){
-                Text(text = "Ejemplo 3")
-            }
-        }
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .background(Color.Magenta), contentAlignment = Alignment.BottomCenter
-        ){
-            Text(text = "Ejemplo 4")
-        }
-    }
-}
-
-@Composable
-fun MyRow() {
-    //Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceBetween){
-    //    Text(text = "Ejemplo1")
-    //    Text(text = "Ejemplo2")
-    //    Text(text = "Ejemplo3")
-    //}
-    Row(
-        Modifier
-            .fillMaxSize()
-            .horizontalScroll(rememberScrollState())){
-        Text(text = "Ejemplo1", modifier = Modifier.width(100.dp))
-        Text(text = "Ejemplo2", modifier = Modifier.width(100.dp))
-        Text(text = "Ejemplo3", modifier = Modifier.width(100.dp))
-        Text(text = "Ejemplo1", modifier = Modifier.width(100.dp))
-        Text(text = "Ejemplo2", modifier = Modifier.width(100.dp))
-        Text(text = "Ejemplo3", modifier = Modifier.width(100.dp))
-        Text(text = "Ejemplo3", modifier = Modifier.width(100.dp))
-    }
-}
-
-@Composable
-fun MyColumn(){
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.SpaceBetween) {
-        Text("Ejemplo1", modifier = Modifier
-            .background(Color.Red)
-            .fillMaxWidth()
-            .height(100.dp))
-        Text("Ejemplo1", modifier = Modifier
-            .background(Color.Red)
-            .fillMaxWidth()
-            .height(100.dp))
-        Text("Ejemplo1", modifier = Modifier
-            .background(Color.Red)
-            .fillMaxWidth()
-            .height(100.dp))
-    }
-}
-
-@Composable
-fun MyBox(name: String) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Box(
-            modifier = Modifier
-                .width(200.dp)
-                .height(200.dp)
-                .background(Color.Cyan)
-                .verticalScroll(
-                    rememberScrollState()
-                ), contentAlignment = Alignment.BottomCenter
-        ) {
-            Text(text = "Esto es un EJEMPLO")
-        }
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
-        MyStateExample()
+        MyText()
+    }
+}
+
+@Composable
+fun MyText() {
+    Column(Modifier.fillMaxSize()) {
+        Text(text = "Esto es un ejemplo")
+        Text(text = "Esto es un ejemplo", color = Color.Blue)
+        Text(text = "Esto es un ejemplo", fontWeight = FontWeight.ExtraBold)
+        Text(text = "Esto es un ejemplo", fontWeight = FontWeight.Light)
+        Text(text = "Esto es un ejemplo", fontFamily = FontFamily.Cursive)
+        Text(
+            text = "Esto es un ejemplo",
+            textDecoration = TextDecoration.LineThrough
+        )
+        Text(
+            text = "Esto es un ejemplo",
+            textDecoration = TextDecoration.Underline
+        )
+        Text(
+            text = "Esto es un ejemplo", style = TextStyle(
+                textDecoration = TextDecoration.combine(
+                    listOf(TextDecoration.Underline, TextDecoration.LineThrough)
+                )
+            )
+        )
+        Text(text = "Esto es un ejemplo", fontSize = 30.sp)
     }
 }
