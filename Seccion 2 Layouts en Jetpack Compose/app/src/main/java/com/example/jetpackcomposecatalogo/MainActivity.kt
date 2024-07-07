@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.example.jetpackcomposecatalogo
 
 import android.os.Bundle
@@ -20,11 +22,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,7 +59,9 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MyTextFieldAdvance()
+                    Column() {
+                        MyTextFieldOutlined()
+                    }
                 }
             }
         }
@@ -70,6 +77,17 @@ fun DefaultPreview() {
 }
 
 @Composable
+fun MyTextFieldOutlined(){
+    var myText by remember { mutableStateOf("")}
+    OutlinedTextField(
+        value = myText,
+        onValueChange = {myText = it},
+        modifier = Modifier.padding(4.dp),
+        label = { Text(text = "Holita")}
+    )
+}
+
+@Composable
 fun MyTextFieldAdvance(){
     var myText by remember { mutableStateOf("")}
 
@@ -82,7 +100,12 @@ fun MyTextFieldAdvance(){
                 it
             }
         },
-        label = { Text(text = "Introduce tu nombre") })
+        label = { Text(text = "Introduce tu nombre")},
+        colors = TextFieldDefaults.outlinedTextFieldColors(
+            focusedBorderColor = Color.Magenta,
+            unfocusedBorderColor = Color.Red
+        )
+    )
 }
 
 @Composable
