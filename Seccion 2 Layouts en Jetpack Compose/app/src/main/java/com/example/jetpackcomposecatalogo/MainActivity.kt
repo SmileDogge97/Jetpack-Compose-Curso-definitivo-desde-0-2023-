@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,7 +54,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MyText()
+                    MyTextField()
                 }
             }
         }
@@ -64,8 +65,14 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
-        MyText()
+        MyTextField()
     }
+}
+
+@Composable
+fun MyTextField(){
+    var myText by remember { mutableStateOf("Aris")}
+    TextField(value = myText, onValueChange = {myText = it})
 }
 
 @Composable
