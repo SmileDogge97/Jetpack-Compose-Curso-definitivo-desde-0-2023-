@@ -80,13 +80,15 @@ fun DefaultPreview() {
 
 @Composable
 fun MyButtonExample(){
+    var enabled by rememberSaveable { mutableStateOf(true)}
     Column(
         Modifier
             .fillMaxSize()
             .padding(24.dp)
     ) {
         Button(
-            onClick = { Log.i("Aris", "Esto es un ejemplo") },
+            onClick = {enabled = false},
+            enabled = enabled,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Magenta,
                 contentColor = Color.Blue
