@@ -27,6 +27,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -95,6 +96,20 @@ fun MyButtonExample(){
             ),
             border = BorderStroke(5.dp, Color.Green)
         ){
+            Text(text = "Hola")
+        }
+        
+        OutlinedButton(
+            onClick = {enabled = false },
+            enabled = enabled,
+            modifier = Modifier.padding(top = 8.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.Magenta,
+                contentColor = Color.Blue,
+                disabledContainerColor = Color.Blue,
+                disabledContentColor = Color.Red
+            )
+        ) {
             Text(text = "Hola")
         }
     }
