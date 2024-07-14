@@ -56,12 +56,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             JetpackComposeCatalogoTheme {
                 Surface(
-                    modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Column() {
-                        MyTextFieldOutlined()
-                    }
+                    var myText by remember { mutableStateOf("Aris")}
+
+                    MyTextField(myText) {myText=it}
                 }
             }
         }
@@ -77,19 +76,19 @@ fun DefaultPreview() {
 }
 
 @Composable
-fun MyTextFieldOutlined(){
-    var myText by remember { mutableStateOf("")}
+fun MyTextFieldOutlined() {
+    var myText by remember { mutableStateOf("") }
     OutlinedTextField(
         value = myText,
-        onValueChange = {myText = it},
+        onValueChange = { myText = it },
         modifier = Modifier.padding(4.dp),
-        label = { Text(text = "Holita")}
+        label = { Text(text = "Holita") }
     )
 }
 
 @Composable
-fun MyTextFieldAdvance(){
-    var myText by remember { mutableStateOf("")}
+fun MyTextFieldAdvance() {
+    var myText by remember { mutableStateOf("") }
 
     TextField(
         value = myText,
@@ -100,7 +99,7 @@ fun MyTextFieldAdvance(){
                 it
             }
         },
-        label = { Text(text = "Introduce tu nombre")},
+        label = { Text(text = "Introduce tu nombre") },
         colors = TextFieldDefaults.outlinedTextFieldColors(
             focusedBorderColor = Color.Magenta,
             unfocusedBorderColor = Color.Red
@@ -109,9 +108,8 @@ fun MyTextFieldAdvance(){
 }
 
 @Composable
-fun MyTextField(){
-    var myText by remember { mutableStateOf("Aris")}
-    TextField(value = myText, onValueChange = {myText = it})
+fun MyTextField(name:String, onValueChange: (String) -> Unit) {
+    TextField(value = name, onValueChange = { onValueChange(it)})
 }
 
 @Composable
