@@ -31,8 +31,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -74,7 +76,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     var myText by remember { mutableStateOf("Aris")}
 
-                    MyButtonExample()
+                    MyProgress()
                 }
             }
         }
@@ -85,7 +87,21 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
-        MyIcon()
+        MyProgress()
+    }
+}
+
+@Composable
+fun MyProgress(){
+    Column(
+        Modifier
+            .padding(24.dp)
+            .fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        CircularProgressIndicator(color = Color.Red, strokeWidth = 10.dp)
+        LinearProgressIndicator(modifier = Modifier.padding(top = 32.dp), color = Color.Red, trackColor = Color.Green)
     }
 }
 
@@ -102,7 +118,9 @@ fun MyIcon(){
 fun MyImageAdvance() {
     Image(painter = painterResource(id = R.drawable.ic_launcher_background),
         contentDescription = "Ejemplo",
-        modifier = Modifier.clip(CircleShape).border(5.dp, Color.Red, CircleShape)
+        modifier = Modifier
+            .clip(CircleShape)
+            .border(5.dp, Color.Red, CircleShape)
     )
 }
 
