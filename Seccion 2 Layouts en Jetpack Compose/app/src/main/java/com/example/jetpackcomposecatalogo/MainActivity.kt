@@ -76,7 +76,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     var myText by remember { mutableStateOf("Aris")}
 
-                    MyProgress()
+                    MyProgressAdvance()
                 }
             }
         }
@@ -87,12 +87,34 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
-        MyProgress()
+        MyProgressAdvance()
+    }
+}
+
+@Composable
+fun MyProgressAdvance(){
+    var progressStatus by rememberSaveable { mutableStateOf(0f) }
+    Column(
+        Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        LinearProgressIndicator(progress = progressStatus)
+        
+        Row(Modifier.fillMaxWidth()) {
+            Button(onClick = { progressStatus += 0.1f }) {
+                Text(text = "Incrementar")
+            }
+            Button(onClick = { progressStatus -= 0.1f }) {
+                Text(text = "Reducir")
+            }
+        }
     }
 }
 
 @Composable
 fun MyProgress(){
+    var showLoading by rememberSaveable { mutableStateOf(true) }
     Column(
         Modifier
             .padding(24.dp)
@@ -100,8 +122,19 @@ fun MyProgress(){
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        CircularProgressIndicator(color = Color.Red, strokeWidth = 10.dp)
-        LinearProgressIndicator(modifier = Modifier.padding(top = 32.dp), color = Color.Red, trackColor = Color.Green)
+        if (showLoading) {
+            CircularProgressIndicator(color = Color.Red, strokeWidth = 10.dp)
+            LinearProgressIndicator(
+                modifier = Modifier.padding(top = 32.dp),
+                color = Color.Red,
+                trackColor = Color.Green
+            )
+
+            Button(onClick = { showLoading = !showLoading }) {
+                Text(text = "Cargar Perfil")
+            }
+
+        }
     }
 }
 
