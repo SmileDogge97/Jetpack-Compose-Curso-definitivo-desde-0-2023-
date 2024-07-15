@@ -50,7 +50,7 @@ android {
 }
 
 dependencies {
-
+    var compose_version = "1.5.1"
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -69,4 +69,7 @@ dependencies {
 
     //Implementa el constraint layout
     implementation ("androidx.constraintlayout:constraintlayout-compose:1.0.1")
+
+    //Implementa íconos extra de google
+    implementation ("androidx.compose.material:material-icons-extended:$compose_version")
 }
