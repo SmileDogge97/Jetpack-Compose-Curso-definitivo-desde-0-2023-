@@ -31,6 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -74,9 +76,9 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    var myText by remember { mutableStateOf("Aris")}
+                    var myText by remember { mutableStateOf("Aris") }
 
-                    MySwitch()
+                    MyCheckBox()
                 }
             }
         }
@@ -87,12 +89,28 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
-        MySwitch()
+        MyCheckBox()
     }
 }
 
 @Composable
-fun MySwitch(){
+fun MyCheckBox() {
+    var state by rememberSaveable { mutableStateOf(false) }
+
+    Checkbox(
+        checked = state,
+        onCheckedChange = { state = !state },
+        enabled = true,
+        colors = CheckboxDefaults.colors(
+            checkedColor = Color.Red,
+            uncheckedColor = Color.Green,
+            checkmarkColor = Color.Blue
+        )
+    )
+}
+
+@Composable
+fun MySwitch() {
     var state by rememberSaveable { mutableStateOf(false) }
     val checkedTrackColor = Color.Cyan.copy(alpha = 0.5f)
     val uncheckedTrackColor = Color.Magenta.copy(alpha = 0.5f)
@@ -115,7 +133,7 @@ fun MySwitch(){
 }
 
 @Composable
-fun MyProgressAdvance(){
+fun MyProgressAdvance() {
     var progressStatus by rememberSaveable { mutableStateOf(0f) }
     Column(
         Modifier.fillMaxSize(),
@@ -123,7 +141,7 @@ fun MyProgressAdvance(){
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         LinearProgressIndicator(progress = progressStatus)
-        
+
         Row(Modifier.fillMaxWidth()) {
             Button(onClick = { progressStatus += 0.1f }) {
                 Text(text = "Incrementar")
@@ -136,7 +154,7 @@ fun MyProgressAdvance(){
 }
 
 @Composable
-fun MyProgress(){
+fun MyProgress() {
     var showLoading by rememberSaveable { mutableStateOf(true) }
     Column(
         Modifier
@@ -162,7 +180,7 @@ fun MyProgress(){
 }
 
 @Composable
-fun MyIcon(){
+fun MyIcon() {
     Icon(
         imageVector = Icons.Rounded.Star,
         contentDescription = "Icono",
@@ -172,7 +190,8 @@ fun MyIcon(){
 
 @Composable
 fun MyImageAdvance() {
-    Image(painter = painterResource(id = R.drawable.ic_launcher_background),
+    Image(
+        painter = painterResource(id = R.drawable.ic_launcher_background),
         contentDescription = "Ejemplo",
         modifier = Modifier
             .clip(CircleShape)
@@ -181,35 +200,36 @@ fun MyImageAdvance() {
 }
 
 @Composable
-fun MyImage(){
-    Image(painter = painterResource(id = R.drawable.ic_launcher_background),
+fun MyImage() {
+    Image(
+        painter = painterResource(id = R.drawable.ic_launcher_background),
         contentDescription = "Ejemplo",
         alpha = 0.5f
     )
 }
 
 @Composable
-fun MyButtonExample(){
-    var enabled by rememberSaveable { mutableStateOf(true)}
+fun MyButtonExample() {
+    var enabled by rememberSaveable { mutableStateOf(true) }
     Column(
         Modifier
             .fillMaxSize()
             .padding(24.dp)
     ) {
         Button(
-            onClick = {enabled = false},
+            onClick = { enabled = false },
             enabled = enabled,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Magenta,
                 contentColor = Color.Blue
             ),
             border = BorderStroke(5.dp, Color.Green)
-        ){
+        ) {
             Text(text = "Hola")
         }
-        
+
         OutlinedButton(
-            onClick = {enabled = false },
+            onClick = { enabled = false },
             enabled = enabled,
             modifier = Modifier.padding(top = 8.dp),
             colors = ButtonDefaults.buttonColors(
@@ -221,7 +241,7 @@ fun MyButtonExample(){
         ) {
             Text(text = "Hola")
         }
-        
+
         TextButton(onClick = { /*TODO*/ }) {
             Text(text = "Hola")
         }
@@ -261,8 +281,8 @@ fun MyTextFieldAdvance() {
 }
 
 @Composable
-fun MyTextField(name:String, onValueChange: (String) -> Unit) {
-    TextField(value = name, onValueChange = { onValueChange(it)})
+fun MyTextField(name: String, onValueChange: (String) -> Unit) {
+    TextField(value = name, onValueChange = { onValueChange(it) })
 }
 
 @Composable
