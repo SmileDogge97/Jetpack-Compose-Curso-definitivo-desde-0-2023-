@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,6 +60,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -80,6 +82,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     val myOptions = getOptions(listOf("Aris", "Ejemplo", "Pikachu"))
                     Column() {
+                        MyTriStatusCheckBox()
                         myOptions.forEach {
                             MyCheckBoxWithTextCompleted(it)
                         }
@@ -91,13 +94,25 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun getOptions(titles:List<String>):List<CheckInfo>{
+fun MyTriStatusCheckBox() {
+    var status by rememberSaveable { mutableStateOf(ToggleableState.Off) }
+    TriStateCheckbox(state = status, onClick = {
+        status = when (status) {
+            ToggleableState.On -> {ToggleableState.Off}
+            ToggleableState.Off -> {ToggleableState.Indeterminate}
+            ToggleableState.Indeterminate -> {ToggleableState.On}
+        }
+    })
+}
+
+@Composable
+fun getOptions(titles: List<String>): List<CheckInfo> {
     return titles.map {
         var status by rememberSaveable { mutableStateOf(false) }
         CheckInfo(
             title = it,
             selected = status,
-            onCheckedChange = {myNewStatus -> status = myNewStatus}
+            onCheckedChange = { myNewStatus -> status = myNewStatus }
         )
     }
 }
@@ -113,7 +128,9 @@ fun DefaultPreview() {
 @Composable
 fun MyCheckBoxWithTextCompleted(checkInfo: CheckInfo) {
     Row(Modifier.padding(8.dp)) {
-        Checkbox(checked = checkInfo.selected, onCheckedChange = {checkInfo.onCheckedChange(!checkInfo.selected)})
+        Checkbox(
+            checked = checkInfo.selected,
+            onCheckedChange = { checkInfo.onCheckedChange(!checkInfo.selected) })
         Spacer(modifier = Modifier.width(8.dp))
         Text(text = checkInfo.title)
     }
@@ -124,7 +141,7 @@ fun MyCheckBoxWithText() {
     var state by rememberSaveable { mutableStateOf(false) }
 
     Row(Modifier.padding(8.dp)) {
-        Checkbox(checked = state, onCheckedChange = {state = !state})
+        Checkbox(checked = state, onCheckedChange = { state = !state })
         Spacer(modifier = Modifier.width(8.dp))
         Text(text = "Ejemplo 1")
     }
