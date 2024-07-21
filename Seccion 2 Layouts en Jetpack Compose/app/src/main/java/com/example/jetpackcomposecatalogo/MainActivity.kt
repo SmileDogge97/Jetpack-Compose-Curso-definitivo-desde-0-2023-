@@ -66,6 +66,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.jetpackcomposecatalogo.ui.theme.CheckInfo
 import com.example.jetpackcomposecatalogo.ui.theme.JetpackComposeCatalogoTheme
 
 class MainActivity : ComponentActivity() {
@@ -77,13 +78,27 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    val myOptions = getOptions(listOf("Aris", "Ejemplo", "Pikachu"))
                     Column() {
-                        MyCheckBoxWithText()
-                        MyCheckBoxWithText()
+                        myOptions.forEach {
+                            MyCheckBoxWithTextCompleted(it)
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+fun getOptions(titles:List<String>):List<CheckInfo>{
+    return titles.map {
+        var status by rememberSaveable { mutableStateOf(false) }
+        CheckInfo(
+            title = it,
+            selected = status,
+            onCheckedChange = {myNewStatus -> status = myNewStatus}
+        )
     }
 }
 
@@ -92,6 +107,15 @@ class MainActivity : ComponentActivity() {
 fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
         MyCheckBoxWithText()
+    }
+}
+
+@Composable
+fun MyCheckBoxWithTextCompleted(checkInfo: CheckInfo) {
+    Row(Modifier.padding(8.dp)) {
+        Checkbox(checked = checkInfo.selected, onCheckedChange = {checkInfo.onCheckedChange(!checkInfo.selected)})
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = checkInfo.title)
     }
 }
 
