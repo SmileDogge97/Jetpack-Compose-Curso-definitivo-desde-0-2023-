@@ -74,11 +74,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             JetpackComposeCatalogoTheme {
                 Surface(
+                    modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    var myText by remember { mutableStateOf("Aris") }
-
-                    MyCheckBox()
+                    Column() {
+                        MyCheckBoxWithText()
+                        MyCheckBoxWithText()
+                    }
                 }
             }
         }
@@ -89,7 +91,18 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
-        MyCheckBox()
+        MyCheckBoxWithText()
+    }
+}
+
+@Composable
+fun MyCheckBoxWithText() {
+    var state by rememberSaveable { mutableStateOf(false) }
+
+    Row(Modifier.padding(8.dp)) {
+        Checkbox(checked = state, onCheckedChange = {state = !state})
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = "Ejemplo 1")
     }
 }
 
