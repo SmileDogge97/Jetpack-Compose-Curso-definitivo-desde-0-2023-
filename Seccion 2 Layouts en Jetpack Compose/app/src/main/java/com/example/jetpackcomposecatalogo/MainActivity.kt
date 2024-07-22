@@ -40,6 +40,8 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -81,11 +83,8 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     val myOptions = getOptions(listOf("Aris", "Ejemplo", "Pikachu"))
-                    Column() {
-                        MyTriStatusCheckBox()
-                        myOptions.forEach {
-                            MyCheckBoxWithTextCompleted(it)
-                        }
+                    Column {
+                        MyRadioButton()
                     }
                 }
             }
@@ -94,13 +93,35 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+fun MyRadioButton() {
+    Row(Modifier.fillMaxWidth()) {
+        RadioButton(
+            selected = false, onClick = { }, enabled = false, colors = RadioButtonDefaults.colors(
+                Color.Red,
+                Color.Green,
+                Color.Blue,
+                Color.Yellow
+            )
+        )
+    }
+}
+
+@Composable
 fun MyTriStatusCheckBox() {
     var status by rememberSaveable { mutableStateOf(ToggleableState.Off) }
     TriStateCheckbox(state = status, onClick = {
         status = when (status) {
-            ToggleableState.On -> {ToggleableState.Off}
-            ToggleableState.Off -> {ToggleableState.Indeterminate}
-            ToggleableState.Indeterminate -> {ToggleableState.On}
+            ToggleableState.On -> {
+                ToggleableState.Off
+            }
+
+            ToggleableState.Off -> {
+                ToggleableState.Indeterminate
+            }
+
+            ToggleableState.Indeterminate -> {
+                ToggleableState.On
+            }
         }
     })
 }
