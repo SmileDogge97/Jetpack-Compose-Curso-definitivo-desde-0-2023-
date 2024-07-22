@@ -78,13 +78,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             JetpackComposeCatalogoTheme {
+                var selected by remember {
+                    mutableStateOf("Aris")
+                }
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
                     val myOptions = getOptions(listOf("Aris", "Ejemplo", "Pikachu"))
                     Column {
-                        MyRadioButton()
+                        MyRdioButtonList(selected, {selected = it})
                     }
                 }
             }
@@ -94,15 +97,37 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MyRadioButton() {
-    Row(Modifier.fillMaxWidth()) {
-        RadioButton(
-            selected = false, onClick = { }, enabled = false, colors = RadioButtonDefaults.colors(
-                Color.Red,
-                Color.Green,
-                Color.Blue,
-                Color.Yellow
-            )
-        )
+
+}
+
+@Composable
+fun MyRdioButtonList(name:String, onItemSelected:(String) -> Unit) {
+
+    Column(Modifier.fillMaxSize()) {
+        Row() {
+            RadioButton(
+                selected = name == "Aris", onClick = { onItemSelected("Aris")})
+            
+            Text(text = "Aris")
+        }
+        Row() {
+            RadioButton(
+                selected = name == "David", onClick = { onItemSelected("David")})
+
+            Text(text = "David")
+        }
+        Row() {
+            RadioButton(
+                selected = name == "Fulanito", onClick = { onItemSelected("Fulanito")})
+
+            Text(text = "Fulanito")
+        }
+        Row() {
+            RadioButton(
+                selected = name == "Pepe", onClick = { onItemSelected("Pepe")})
+
+            Text(text = "Pepe")
+        }
     }
 }
 
