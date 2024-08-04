@@ -1,6 +1,7 @@
 package com.example.jetpackcomposecatalogo
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,5 +31,23 @@ fun AdvanceSlider(){
             enabled = true
         )
         Text(text = completeValue)
+    }
+}
+
+@Composable
+fun MyRangeSlider(){
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+
+        var currentRange by remember { mutableStateOf(0f..10f) }
+
+        RangeSlider(
+            value = currentRange,
+            onValueChange = { currentRange = it },
+            valueRange = 0f..10f,
+            steps = 9
+        )
+
+        Text(text = "Valor inferior ${currentRange.start}")
+        Text(text = "Valor inferior ${currentRange.endInclusive}")
     }
 }
