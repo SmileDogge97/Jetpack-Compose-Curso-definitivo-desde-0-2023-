@@ -28,7 +28,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -63,13 +66,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.jetpackcomposecatalogo.ui.theme.CheckInfo
@@ -102,30 +111,30 @@ fun MyRadioButton() {
 }
 
 @Composable
-fun MyRdioButtonList(name:String, onItemSelected:(String) -> Unit) {
+fun MyRdioButtonList(name: String, onItemSelected: (String) -> Unit) {
 
     Column(Modifier.fillMaxSize()) {
         Row() {
             RadioButton(
-                selected = name == "Aris", onClick = { onItemSelected("Aris")})
-            
+                selected = name == "Aris", onClick = { onItemSelected("Aris") })
+
             Text(text = "Aris")
         }
         Row() {
             RadioButton(
-                selected = name == "David", onClick = { onItemSelected("David")})
+                selected = name == "David", onClick = { onItemSelected("David") })
 
             Text(text = "David")
         }
         Row() {
             RadioButton(
-                selected = name == "Fulanito", onClick = { onItemSelected("Fulanito")})
+                selected = name == "Fulanito", onClick = { onItemSelected("Fulanito") })
 
             Text(text = "Fulanito")
         }
         Row() {
             RadioButton(
-                selected = name == "Pepe", onClick = { onItemSelected("Pepe")})
+                selected = name == "Pepe", onClick = { onItemSelected("Pepe") })
 
             Text(text = "Pepe")
         }
@@ -168,12 +177,32 @@ fun getOptions(titles: List<String>): List<CheckInfo> {
 @Composable
 fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
-        MyCard()
+        MyBadgeBox()
     }
 }
 
 @Composable
-fun MyCard(){
+fun MyBadgeBox() {
+    BadgedBox(
+        badge = {
+            Badge(
+                modifier = Modifier.padding(0.dp),
+                containerColor = Color.Red,
+                contentColor = Color.White,
+                content = {
+                    Text(text = "100")
+                }
+            )
+        },
+        modifier = Modifier.padding(16.dp),
+        content = {
+            Icon(imageVector = Icons.Default.Star, contentDescription = "")
+        }
+    )
+}
+
+@Composable
+fun MyCard() {
     Card(
         modifier = Modifier
             .fillMaxWidth()

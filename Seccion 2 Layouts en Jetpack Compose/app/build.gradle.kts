@@ -47,6 +47,8 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    buildToolsVersion = "27.0.3"
+    ndkVersion = "23.1.7779620"
 }
 
 dependencies {
