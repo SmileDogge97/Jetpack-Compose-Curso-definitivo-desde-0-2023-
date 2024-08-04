@@ -39,6 +39,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -97,7 +98,7 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     Column {
-                        MyCard()
+                        MyDivider()
                     }
                 }
             }
@@ -177,8 +178,13 @@ fun getOptions(titles: List<String>): List<CheckInfo> {
 @Composable
 fun DefaultPreview() {
     JetpackComposeCatalogoTheme {
-        MyBadgeBox()
+        MyDivider()
     }
+}
+
+@Composable
+fun MyDivider(){
+    Divider(Modifier.fillMaxWidth().padding(5.dp), color = Color.Red)
 }
 
 @Composable
