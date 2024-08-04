@@ -100,7 +100,7 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     Column {
-                        MyDropDownMenu()
+                        BasicSlider()
                     }
                 }
             }
