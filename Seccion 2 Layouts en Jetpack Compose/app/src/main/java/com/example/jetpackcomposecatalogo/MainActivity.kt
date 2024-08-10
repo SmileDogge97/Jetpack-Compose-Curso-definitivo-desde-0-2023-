@@ -103,10 +103,10 @@ class MainActivity : ComponentActivity() {
                             Text(text = "Mostrar diálogo")
                         }
                     }
-                    MyDialog(
+                    MySimpleCustomDialog(
                         show = show,
-                        onDismiss = { show = false },
-                        onConfirm = { Log.i("aris", "click") })
+                        onDismiss = { show = false }
+                    )
                 }
             }
         }
