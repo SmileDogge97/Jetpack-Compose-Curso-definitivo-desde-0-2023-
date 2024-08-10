@@ -94,15 +94,19 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             JetpackComposeCatalogoTheme {
-                var selected by remember {
-                    mutableStateOf("Aris")
-                }
                 Surface(
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Column {
-                        MyRangeSlider()
+                    var show by remember { mutableStateOf(false) }
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Button(onClick = { show = true }) {
+                            Text(text = "Mostrar diálogo")
+                        }
                     }
+                    MyDialog(
+                        show = show,
+                        onDismiss = { show = false },
+                        onConfirm = { Log.i("aris", "click") })
                 }
             }
         }
