@@ -103,7 +103,7 @@ class MainActivity : ComponentActivity() {
                             Text(text = "Mostrar diálogo")
                         }
                     }
-                    MySimpleCustomDialog(
+                    MyCustomDialog(
                         show = show,
                         onDismiss = { show = false }
                     )
