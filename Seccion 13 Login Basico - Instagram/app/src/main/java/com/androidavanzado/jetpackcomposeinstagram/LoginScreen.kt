@@ -36,14 +36,44 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun LoginScreen(){
+fun LoginScreen() {
     Box(
         Modifier
             .fillMaxSize()
             .padding(8.dp)
-    ){
+    ) {
         Header(Modifier.align(Alignment.TopEnd))
         Body(Modifier.align(Alignment.Center))
+        Footer(Modifier.align(Alignment.BottomCenter))
+    }
+}
+
+@Composable
+fun Footer(modifier: Modifier) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        Divider(
+            Modifier
+                .background(Color(0xFFF9F9F9))
+                .height(1.dp)
+                .fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.size(24.dp))
+        SignUp()
+        Spacer(modifier = Modifier.size(24.dp))
+    }
+}
+
+@Composable
+fun SignUp() {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+        Text(text = "Don't have an account?", fontSize = 12.sp, color = Color(0xFFB58585))
+        Text(
+            text = "Sign up.",
+            Modifier.padding(horizontal = 8.dp),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xff4ea8e9)
+        )
     }
 }
 
@@ -57,7 +87,7 @@ fun Body(modifier: Modifier) {
         Spacer(modifier = Modifier.size(16.dp))
         Email(email) { email = it }
         Spacer(modifier = Modifier.size(4.dp))
-        Password(password) {password = it}
+        Password(password) { password = it }
         Spacer(modifier = Modifier.size(8.dp))
         ForgotPassword(Modifier.align(Alignment.End))
         Spacer(modifier = Modifier.size(16.dp))
@@ -86,7 +116,8 @@ fun SocialLogin() {
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 8.dp),
-            color = Color(0xFF4EA8E9))
+            color = Color(0xFF4EA8E9)
+        )
     }
 }
 
@@ -104,7 +135,8 @@ fun LoginDivider() {
             modifier = Modifier.padding(horizontal = 18.dp),
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFFB5B5B5))
+            color = Color(0xFFB5B5B5)
+        )
         Divider(
             Modifier
                 .background(Color(0xFFF9F9F9))
@@ -116,7 +148,7 @@ fun LoginDivider() {
 
 @Composable
 fun LoginButton(loginEnable: Boolean) {
-    Button(onClick = {  }, enabled = loginEnable, modifier = Modifier.fillMaxWidth()) {
+    Button(onClick = { }, enabled = loginEnable, modifier = Modifier.fillMaxWidth()) {
         Text(text = "Log In")
     }
 }
@@ -128,7 +160,8 @@ fun ForgotPassword(modifier: Modifier) {
         fontSize = 12.sp,
         fontWeight = FontWeight.Bold,
         color = Color(0xFF4EA8E9),
-        modifier = modifier)
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -138,16 +171,27 @@ fun Password(password: String, onTextChanged: (String) -> Unit) {
 
 @Composable
 fun Email(email: String, onTextChanged: (String) -> Unit) {
-    TextField(value = email, onValueChange = {onTextChanged(it)}, modifier = Modifier.fillMaxWidth())
+    TextField(
+        value = email,
+        onValueChange = { onTextChanged(it) },
+        modifier = Modifier.fillMaxWidth()
+    )
 }
 
 @Composable
 fun ImageLogo(modifier: Modifier) {
-    Image(painter = painterResource(id = R.drawable.insta), contentDescription = "logo", modifier = modifier)
+    Image(
+        painter = painterResource(id = R.drawable.insta),
+        contentDescription = "logo",
+        modifier = modifier
+    )
 }
 
 @Composable
 fun Header(modifier: Modifier) {
     val activity = LocalContext.current as Activity
-    Icon(imageVector = Icons.Default.Close, contentDescription = "close app", modifier = modifier.clickable { activity.finish() })
+    Icon(
+        imageVector = Icons.Default.Close,
+        contentDescription = "close app",
+        modifier = modifier.clickable { activity.finish() })
 }
