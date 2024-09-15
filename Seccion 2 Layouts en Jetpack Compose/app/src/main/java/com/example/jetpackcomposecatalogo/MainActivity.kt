@@ -80,7 +80,7 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    ScaffoldExample()
+                    MyTopAppBar()
                 }
             }
         }
