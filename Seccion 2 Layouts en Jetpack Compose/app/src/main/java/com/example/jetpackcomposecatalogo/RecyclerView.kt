@@ -1,8 +1,12 @@
+@file:OptIn(ExperimentalFoundationApi::class)
+
 package com.example.jetpackcomposecatalogo
 
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -57,6 +61,30 @@ fun SuperHeroView() {
                 Toast.makeText(context, it.superheroName, Toast.LENGTH_SHORT).show()
             }
         }
+    }
+}
+
+
+@Composable
+fun SuperHeroStickyView() {
+    val context = LocalContext.current
+    val superHero: Map<String, List<Superhero>> = getSuperHeroes().groupBy { it.publisher }
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+
+        superHero.forEach{
+
+            stickyHeader {
+                Text(text = it.key, modifier = Modifier.fillMaxWidth().background(Color.Green), fontSize = 16.sp, color = Color.White)
+            }
+
+            items(it.value) {
+                ItemHero(superhero = it) {
+                    Toast.makeText(context, it.superheroName, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+
     }
 }
 
@@ -151,11 +179,11 @@ fun ItemHero(superhero: Superhero, onItemSelectected: (Superhero) -> Unit) {
 fun getSuperHeroes(): List<Superhero> {
     return listOf(
         Superhero("Spiderman", "Peter Parker", "Marvel", R.drawable.spiderman),
-        Superhero("Wolverine", "Marvel", "James Howlett", R.drawable.logan),
-        Superhero("Batman", "DC", "Bruce Wayne", R.drawable.batman),
-        Superhero("Thor", "Marvel", "Thor Odinson", R.drawable.thor),
-        Superhero("Flash", "DC", "Jay Garrick", R.drawable.flash),
-        Superhero("Green Lantern", "DC", "Alan Scott", R.drawable.green_lantern),
-        Superhero("Wonder Woman", "DC", "Princess Diana", R.drawable.wonder_woman)
+        Superhero("Wolverine", "James Howlett","Marvel", R.drawable.logan),
+        Superhero("Batman", "Bruce Wayne","DC",  R.drawable.batman),
+        Superhero("Thor", "Thor Odinson","Marvel",  R.drawable.thor),
+        Superhero("Flash", "Jay Garrick","DC",  R.drawable.flash),
+        Superhero("Green Lantern", "Alan Scott","DC",  R.drawable.green_lantern),
+        Superhero("Wonder Woman", "Princess Diana","DC",  R.drawable.wonder_woman)
     )
 }
