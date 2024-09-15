@@ -6,11 +6,15 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
@@ -50,8 +54,22 @@ fun SuperHeroView() {
 }
 
 @Composable
+fun SuperHeroGridView() {
+    val context = LocalContext.current
+    LazyVerticalGrid(columns = GridCells.Fixed(2), contentPadding = PaddingValues(8.dp)) {
+        items(getSuperHeroes()) {
+            ItemHero(superhero = it){
+                Toast.makeText(context, it.superheroName, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}
+
+@Composable
 fun ItemHero(superhero: Superhero, onItemSelectected:(Superhero) -> Unit) {
-    Card(border = BorderStroke(2.dp, Color.Red), modifier = Modifier.width(200.dp).clickable { onItemSelectected(superhero) }) {
+    Card(border = BorderStroke(2.dp, Color.Red), modifier = Modifier
+        .width(200.dp)
+        .clickable { onItemSelectected(superhero) }/*.padding(8.dp)*/) {
         Column {
             Image(
                 painter = painterResource(id = superhero.photo),
@@ -70,7 +88,9 @@ fun ItemHero(superhero: Superhero, onItemSelectected:(Superhero) -> Unit) {
             )
             Text(
                 text = superhero.publisher,
-                Modifier.align(Alignment.End).padding(8.dp),
+                Modifier
+                    .align(Alignment.End)
+                    .padding(8.dp),
                 fontSize = 10.sp
             )
         }
