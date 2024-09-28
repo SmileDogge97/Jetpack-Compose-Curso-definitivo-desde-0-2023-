@@ -10,6 +10,8 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
@@ -49,7 +51,9 @@ fun ScaffoldExample() {
                 }
             }
         },
-        bottomBar = { MyBottomNavigation() }
+        bottomBar = { MyBottomNavigation() },
+        floatingActionButton = {MyFAB()},
+        floatingActionButtonPosition = FabPosition.Center
     ) {
     }
 }
@@ -119,5 +123,12 @@ fun MyBottomNavigation() {
             },
             label = { Text(text = "Person") }
         )
+    }
+}
+
+@Composable
+fun MyFAB(){
+    FloatingActionButton(onClick = {}, containerColor = Color.Yellow, contentColor = Color.Black){
+
     }
 }
