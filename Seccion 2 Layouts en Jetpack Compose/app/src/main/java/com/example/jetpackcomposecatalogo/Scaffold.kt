@@ -218,7 +218,7 @@ fun ScaffoldExampleDos() {
         scrimColor = Color.White,
         drawerContent = { MyDrawer() { scope.launch { drawerState.close() }}},
         drawerState = drawerState,
-        gesturesEnabled = true
+        gesturesEnabled = false
     ) {
         Scaffold(
             snackbarHost = {
