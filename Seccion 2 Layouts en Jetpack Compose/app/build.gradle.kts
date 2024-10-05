@@ -53,6 +53,7 @@ android {
 
 dependencies {
     var compose_version = "1.5.1"
+    val nav_version = "2.8.0"
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -68,6 +69,7 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+    implementation ("androidx.navigation:navigation-compose:$nav_version")
 
     //Implementa el constraint layout
     implementation ("androidx.constraintlayout:constraintlayout-compose:1.0.1")
