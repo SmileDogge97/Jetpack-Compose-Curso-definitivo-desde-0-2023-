@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavHostController
+import com.example.jetpackcomposecatalogo.model.Routes
 
 @Composable
 fun Screen1(navigationController: NavHostController) {
@@ -18,7 +19,7 @@ fun Screen1(navigationController: NavHostController) {
             .fillMaxSize()
             .background(Color.Cyan)
     ) {
-        Text(text = "Pantalla 1", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate("pantalla2") })
+        Text(text = "Pantalla 1", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate(Routes.Pantalla2.route) })
     }
 }
 
@@ -29,7 +30,7 @@ fun Screen2(navigationController: NavHostController) {
             .fillMaxSize()
             .background(Color.Green)
     ) {
-        Text(text = "Pantalla 2", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate("pantalla3") })
+        Text(text = "Pantalla 2", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate(Routes.Pantalla3.route) })
     }
 }
 
@@ -40,6 +41,6 @@ fun Screen3(navigationController: NavHostController) {
             .fillMaxSize()
             .background(Color.Magenta)
     ) {
-        Text(text = "Pantalla 3", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate("pantalla1") })
+        Text(text = "Pantalla 3", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate(Routes.Pantalla1.route) })
     }
 }
