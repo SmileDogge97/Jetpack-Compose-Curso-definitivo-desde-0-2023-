@@ -52,6 +52,18 @@ fun Screen4(navigationController: NavHostController, age:Int) {
             .fillMaxSize()
             .background(Color.Yellow)
     ) {
-        Text(text = "Tengo $age años", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate(Routes.Pantalla1.route) })
+        Text(text = "Tengo $age años", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate(
+            "pantalla5") })
+    }
+}
+
+@Composable
+fun Screen5(navigationController: NavHostController, name:String?) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Yellow)
+    ) {
+        Text(text = "Me llamo $name", modifier = Modifier.align(Alignment.Center).clickable { navigationController.navigate(Routes.Pantalla1.route) })
     }
 }
