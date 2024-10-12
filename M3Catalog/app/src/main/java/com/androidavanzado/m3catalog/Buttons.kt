@@ -2,6 +2,7 @@ package com.androidavanzado.m3catalog
 
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -26,6 +27,14 @@ fun MyButton2(){
             disabledContentColor = Color.Blue
         )
     ) {
+        Text(text = "Holiwi")
+    }
+}
+
+@Preview
+@Composable
+fun MyFilledTonalButton(){
+    FilledTonalButton(onClick = { /*TODO*/ }) {
         Text(text = "Holiwi")
     }
 }
