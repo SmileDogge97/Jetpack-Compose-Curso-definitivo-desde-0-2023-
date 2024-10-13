@@ -1,4 +1,4 @@
-package com.androidavanzado.jetpackcomposeinstagram.login
+package com.androidavanzado.jetpackcomposeinstagram.login.ui
 
 import android.util.Patterns
 import androidx.lifecycle.LiveData
