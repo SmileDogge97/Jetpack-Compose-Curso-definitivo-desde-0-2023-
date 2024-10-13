@@ -1,4 +1,4 @@
-package com.androidavanzado.jetpackcomposeinstagram
+package com.androidavanzado.jetpackcomposeinstagram.login
 
 import android.app.Activity
 import android.util.Patterns
@@ -16,21 +16,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.Button
+import androidx.compose.material.ButtonDefaults
+import androidx.compose.material.Divider
+import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
+import androidx.compose.material.Text
+import androidx.compose.material.TextField
+import androidx.compose.material.TextFieldDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Divider
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -43,18 +43,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.androidavanzado.jetpackcomposeinstagram.R
+import com.androidavanzado.jetpackcomposeinstagram.ui.theme.textField
+
 
 @Composable
-fun LoginScreen() {
+fun LoginScreen(loginViewModel: LoginViewModel) {
     Box(
         Modifier
             .fillMaxSize()
             .padding(8.dp)
     ) {
         Header(Modifier.align(Alignment.TopEnd))
-        Body(Modifier.align(Alignment.Center))
+        Body(Modifier.align(Alignment.Center), loginViewModel)
         Footer(Modifier.align(Alignment.BottomCenter))
     }
 }
@@ -92,9 +96,10 @@ fun SignUp() {
     }
 }
 
+
 @Composable
-fun Body(modifier: Modifier) {
-    var email by rememberSaveable { mutableStateOf("") }
+fun Body(modifier: Modifier, loginViewModel: LoginViewModel) {
+    val email:String by loginViewModel.email.observeAsState(initial = "")
     var password by rememberSaveable { mutableStateOf("") }
     var isLoginEnable by rememberSaveable { mutableStateOf(false) }
 
@@ -102,13 +107,12 @@ fun Body(modifier: Modifier) {
         ImageLogo(Modifier.align(Alignment.CenterHorizontally))
         Spacer(modifier = Modifier.size(16.dp))
         Email(email) {
-            email = it
-            isLoginEnable = enableLogin(email, password)
+            loginViewModel.onLoginChanged(it)
         }
         Spacer(modifier = Modifier.size(4.dp))
         Password(password) {
             password = it
-            isLoginEnable =enableLogin(email, password)
+            isLoginEnable = enableLogin(email, password)
         }
         Spacer(modifier = Modifier.size(8.dp))
         ForgotPassword(Modifier.align(Alignment.End))
@@ -175,8 +179,8 @@ fun LoginButton(loginEnable: Boolean) {
         enabled = loginEnable,
         modifier = Modifier.fillMaxWidth(),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Color(0xff4ea8e9),
-            disabledContainerColor = Color(0xff78c8f9),
+            backgroundColor = Color(0xff4ea8e9),
+            disabledBackgroundColor = Color(0xff78c8f9),
             contentColor = Color.White,
             disabledContentColor = Color.White
         )
@@ -201,7 +205,7 @@ fun ForgotPassword(modifier: Modifier) {
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun Password(password: String, onTextChanged: (String) -> Unit) {
     var passwordVisibility by rememberSaveable { mutableStateOf(false) }
@@ -230,7 +234,8 @@ fun Password(password: String, onTextChanged: (String) -> Unit) {
         },
         colors = TextFieldDefaults.textFieldColors(
             focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent
+            unfocusedIndicatorColor = Color.Transparent,
+            backgroundColor = textField
         )
     )
 }
@@ -245,9 +250,10 @@ fun Email(email: String, onTextChanged: (String) -> Unit) {
         maxLines = 1,
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-        colors = TextFieldDefaults.colors(
+        colors = TextFieldDefaults.textFieldColors(
             focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent
+            unfocusedIndicatorColor = Color.Transparent,
+            backgroundColor = textField
         )
     )
 }
@@ -263,9 +269,14 @@ fun ImageLogo(modifier: Modifier) {
 
 @Composable
 fun Header(modifier: Modifier) {
-    val activity = LocalContext.current as Activity
-    Icon(
-        imageVector = Icons.Default.Close,
-        contentDescription = "close app",
-        modifier = modifier.clickable { activity.finish() })
+    val context = LocalContext.current
+    if (context is Activity){
+        Icon(
+            imageVector = Icons.Default.Close,
+            contentDescription = "close app",
+            modifier = modifier.clickable { context.finish() }
+        )
+    }
+
+
 }
