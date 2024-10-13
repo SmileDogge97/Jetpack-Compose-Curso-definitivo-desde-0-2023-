@@ -1,13 +1,27 @@
 package com.androidavanzado.m3catalog
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFloatingActionButton
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 
 @Preview
 @Composable
@@ -45,5 +59,45 @@ fun MyFilledTonalButton(){
 fun MyElevatedButton(){
     ElevatedButton(onClick = { /*TODO*/ }) {
         Text(text = "Holiwi")
+    }
+}
+
+@Preview
+@Composable
+fun MyFAB(){
+    FloatingActionButton(onClick = { /*TODO*/ }, containerColor = Color.Red) {
+        Icon(imageVector = Icons.Filled.Favorite, contentDescription = "Floating action button")
+    }
+}
+
+@Preview
+@Composable
+fun MyAllFAB(){
+    Column (
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.padding(24.dp)){
+        FloatingActionButton(onClick = { /*TODO*/ }, containerColor = Color.Red) {
+            Icon(imageVector = Icons.Filled.Favorite, contentDescription = "Floating action button")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        SmallFloatingActionButton(onClick = { /*TODO*/ }, containerColor = Color.Yellow) {
+            Icon(imageVector = Icons.Filled.Favorite, contentDescription = "Floating action button")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        LargeFloatingActionButton(onClick = { /*TODO*/ }, containerColor = Color.Red) {
+            Icon(imageVector = Icons.Filled.Favorite, contentDescription = "Floating action button")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        ExtendedFloatingActionButton(
+            onClick = { print("Hello") },
+            text = { Text(text = "Extended FAB")},
+            icon = { Icon(imageVector = Icons.Filled.Favorite, contentDescription = "Floating action button")}
+        )
     }
 }
