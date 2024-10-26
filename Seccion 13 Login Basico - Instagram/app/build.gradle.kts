@@ -72,10 +72,11 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4:$compose_version")
     implementation("androidx.compose.material:material-icons-extended:$compose_version")
 
-    implementation("com.google.dagger:hilt-android:2.41")
-    kapt("com.google.dagger:hilt-android-compiler:2.41")
+    implementation("com.google.dagger:hilt-android:2.44")
+    kapt("com.google.dagger:hilt-android-compiler:2.44")
 }
 
+// Allow references to generated code
 kapt {
     correctErrorTypes = true
 }
