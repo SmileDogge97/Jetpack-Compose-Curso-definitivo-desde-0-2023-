@@ -7,12 +7,12 @@ plugins {
 
 android {
     namespace = "com.androidavanzado.jetpackcomposeinstagram"
-    compileSdk = 34
+    compileSdk = 32
 
     defaultConfig {
         applicationId = "com.androidavanzado.jetpackcomposeinstagram"
         minSdk = 21
-        targetSdk = 34
+        targetSdk = 32
         versionCode = 1
         versionName = "1.0"
 
@@ -26,8 +26,7 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             )
         }
     }
@@ -42,7 +41,8 @@ android {
         compose = true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.1"
+        val compose_version = "1.0.1"
+        kotlinCompilerExtensionVersion = compose_version
     }
     packaging {
         resources {
@@ -52,9 +52,8 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.material3.android)
     val compose_version = "1.0.1"
-    implementation(libs.androidx.core.ktx)
+    implementation("androidx.core:core-ktx:1.7.0")
     implementation("androidx.compose.ui:ui:$compose_version")
     implementation("androidx.compose.material:material:$compose_version")
     implementation("androidx.compose.ui:ui-tooling-preview:$compose_version")
