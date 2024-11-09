@@ -75,6 +75,11 @@ dependencies {
     //Inyección de dependencias
     implementation "com.google.dagger:hilt-android:2.51.1"
     kapt "com.google.dagger:hilt-compiler:2.51.1"
+
+    //LiveData
+    implementation "androidx.lifecycle:lifecycle-runtime-compose:2.8.5"
+    implementation "androidx.compose.runtime:runtime-livedata:1.7.3"
+
 }
 
 // Allow references to generated code
