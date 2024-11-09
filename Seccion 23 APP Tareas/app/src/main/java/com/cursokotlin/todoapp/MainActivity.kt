@@ -20,9 +20,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             TodoAppTheme {
-                Surface(modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background) {
-                    TasksScreen(taskViewModel)
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    TasksScreen()
                 }
             }
         }
