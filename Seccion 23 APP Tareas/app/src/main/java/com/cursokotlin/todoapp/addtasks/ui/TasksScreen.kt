@@ -78,7 +78,10 @@ fun ItemTask(taskModel: TaskModel, taskViewModel: TasksViewModel) {
                     .padding(horizontal = 4.dp)
                     .weight(1f)
             )
-            Checkbox(checked = taskModel.selected, onCheckedChange = {taskViewModel.onCheckBoxSelected(taskModel)})
+            Checkbox(
+                checked = taskModel.selected,
+                onCheckedChange = {taskViewModel.onCheckBoxSelected(taskModel)}
+            )
         }
     }
 
