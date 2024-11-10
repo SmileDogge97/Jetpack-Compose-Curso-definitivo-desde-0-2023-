@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TaskDao {
-    @Query("SELECT * from TaskEntity")
+    @Query("SELECT * FROM TaskEntity")
     fun getTasks(): Flow<List<TaskEntity>>
 
     @Insert
