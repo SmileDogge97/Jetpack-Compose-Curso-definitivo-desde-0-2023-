@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cursokotlin.todoapp.addtasks.domain.AddTaskUseCase
 import com.cursokotlin.todoapp.addtasks.domain.GetTasksUseCase
+import com.cursokotlin.todoapp.addtasks.domain.UpdateTaskUseCase
 import com.cursokotlin.todoapp.addtasks.ui.TasksUiState.*
 import com.cursokotlin.todoapp.addtasks.ui.model.TaskModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,11 +18,13 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.selects.select
 import javax.inject.Inject
 
 @HiltViewModel
 class TasksViewModel @Inject constructor(
     private val addTaskUseCase: AddTaskUseCase,
+    private val updateTaskUseCase: UpdateTaskUseCase,
     getTasksUseCase: GetTasksUseCase
 ): ViewModel() {
 
@@ -48,11 +51,9 @@ class TasksViewModel @Inject constructor(
     }
 
     fun onCheckBoxSelected(taskModel: TaskModel) {
-        //actualizar check
-        //val index = _tasks.indexOf(taskModel)
-        //_tasks[index] = _tasks[index].let{
-//            it.copy(selected = !it.selected)
-//        }
+        viewModelScope.launch {
+            updateTaskUseCase(taskModel.copy(selected = !taskModel.selected))
+        }
     }
 
     fun onItemRemove(taskModel: TaskModel) {
