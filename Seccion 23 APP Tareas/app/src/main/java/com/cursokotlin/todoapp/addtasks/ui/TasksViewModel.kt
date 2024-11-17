@@ -10,6 +10,7 @@ import com.cursokotlin.todoapp.addtasks.domain.AddTaskUseCase
 import com.cursokotlin.todoapp.addtasks.domain.GetTasksUseCase
 import com.cursokotlin.todoapp.addtasks.ui.TasksUiState.*
 import com.cursokotlin.todoapp.addtasks.ui.model.TaskModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class TasksViewModel @Inject constructor(
     private val addTaskUseCase: AddTaskUseCase,
     getTasksUseCase: GetTasksUseCase
@@ -29,9 +31,6 @@ class TasksViewModel @Inject constructor(
 
     private val _showDialog = MutableLiveData<Boolean>()
     val showDialog:LiveData<Boolean> = _showDialog
-
-    //private  val _tasks = mutableStateListOf<TaskModel>()
-    //val task:List<TaskModel> = _tasks
 
     fun onDialogClose(){
         _showDialog.value = false

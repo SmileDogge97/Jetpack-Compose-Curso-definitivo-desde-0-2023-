@@ -10,7 +10,9 @@ import androidx.compose.ui.Modifier
 import com.cursokotlin.todoapp.addtasks.ui.TasksScreen
 import com.cursokotlin.todoapp.addtasks.ui.TasksViewModel
 import com.cursokotlin.todoapp.ui.theme.TodoAppTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val taskViewModel: TasksViewModel by viewModels()

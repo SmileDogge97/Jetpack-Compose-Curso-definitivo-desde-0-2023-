@@ -43,8 +43,8 @@ import com.cursokotlin.todoapp.addtasks.ui.model.TaskModel
 
 @Composable
 fun TasksScreen(taskViewModel: TasksViewModel) {
-    val lifeCycle = LocalLifecycleOwner.current.lifecycle
     val showDialog: Boolean by taskViewModel.showDialog.observeAsState(false)
+    val lifeCycle = LocalLifecycleOwner.current.lifecycle
 
     val uiState by produceState<TasksUiState>(
         initialValue = TasksUiState.Loading,
@@ -78,7 +78,7 @@ fun TasksList(tasks: List<TaskModel>, taskViewModel: TasksViewModel) {
 
     LazyColumn {
         items(tasks, key= {it.id}){task ->
-            //ItemTask(taskModel = task, taskViewModel = taskViewModel)
+            ItemTask(taskModel = task, taskViewModel = taskViewModel)
         }
     }
 }
