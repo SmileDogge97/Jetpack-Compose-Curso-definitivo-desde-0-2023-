@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cursokotlin.todoapp.addtasks.domain.AddTaskUseCase
+import com.cursokotlin.todoapp.addtasks.domain.DeleteTaskUseCase
 import com.cursokotlin.todoapp.addtasks.domain.GetTasksUseCase
 import com.cursokotlin.todoapp.addtasks.domain.UpdateTaskUseCase
 import com.cursokotlin.todoapp.addtasks.ui.TasksUiState.*
@@ -25,6 +26,7 @@ import javax.inject.Inject
 class TasksViewModel @Inject constructor(
     private val addTaskUseCase: AddTaskUseCase,
     private val updateTaskUseCase: UpdateTaskUseCase,
+    private val deleteTaskUseCase: DeleteTaskUseCase,
     getTasksUseCase: GetTasksUseCase
 ): ViewModel() {
 
@@ -57,8 +59,8 @@ class TasksViewModel @Inject constructor(
     }
 
     fun onItemRemove(taskModel: TaskModel) {
-        //borrar item
-        //val task = _tasks.find { it.id == taskModel.id}
-        //_tasks.remove(task)
+        viewModelScope.launch {
+            deleteTaskUseCase(taskModel)
+        }
     }
 }
