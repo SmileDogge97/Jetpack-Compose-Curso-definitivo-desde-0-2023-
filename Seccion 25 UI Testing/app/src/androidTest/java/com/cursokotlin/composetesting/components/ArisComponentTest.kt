@@ -1,6 +1,19 @@
 package com.cursokotlin.composetesting.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.assertContentDescriptionContains
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -64,5 +77,20 @@ class ArisComponentTest {
         composeTestRule.onNodeWithText("aris").performTextInput("asfas")
         composeTestRule.onNodeWithText("aris").performTextReplacement("dawdaw")
 
+        //ASSERTIONS
+        composeTestRule.onNodeWithText("aris").assertExists()
+        composeTestRule.onNodeWithText("aris").assertDoesNotExist()
+        composeTestRule.onNodeWithText("aris").assertContentDescriptionEquals("Edward")
+        composeTestRule.onNodeWithText("aris").assertContentDescriptionContains("Eduardo")
+        composeTestRule.onNodeWithText("aris").assertIsDisplayed()
+        composeTestRule.onNodeWithText("aris").assertIsNotDisplayed()
+        composeTestRule.onNodeWithText("aris").assertIsSelected()
+        composeTestRule.onNodeWithText("aris").assertIsNotSelected()
+        composeTestRule.onNodeWithText("aris").assertIsFocused()
+        composeTestRule.onNodeWithText("aris").assertIsNotFocused()
+        composeTestRule.onNodeWithText("aris").assertIsOn()
+        composeTestRule.onNodeWithText("aris").assertIsOff()
+        composeTestRule.onNodeWithText("aris").assertTextEquals("")
+        composeTestRule.onNodeWithText("aris").assertTextContains("Aris")
     }
 }
