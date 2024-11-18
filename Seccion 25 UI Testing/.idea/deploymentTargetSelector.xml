@@ -14,6 +14,12 @@
       <SelectionState runConfigName="Ariscomponent">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
+      <SelectionState runConfigName="whenComponentStart_thenVerifyContentIsAris()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="whenNameIsAdded_thenVerifyTextContainGreeting()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
     </selectionStates>
   </component>
 </project>

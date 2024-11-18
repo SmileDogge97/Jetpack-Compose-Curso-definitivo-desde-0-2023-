@@ -93,4 +93,25 @@ class ArisComponentTest {
         composeTestRule.onNodeWithText("aris").assertTextEquals("")
         composeTestRule.onNodeWithText("aris").assertTextContains("Aris")
     }
+
+    @Test
+    fun whenComponentStart_thenVerifyContentIsAris(){
+        composeTestRule.setContent {
+            Ariscomponent()
+        }
+
+        composeTestRule.onNodeWithText("aris", ignoreCase = true).assertExists()
+        composeTestRule.onNodeWithTag("textFieldName").assertTextContains("Aris")
+    }
+
+    @Test
+    fun whenNameIsAdded_thenVerifyTextContainGreeting(){
+        composeTestRule.setContent {
+            Ariscomponent()
+        }
+
+        composeTestRule.onNodeWithTag("textFieldName").performTextClearance()
+        composeTestRule.onNodeWithTag("textFieldName").performTextReplacement("Pepe")
+        composeTestRule.onNodeWithTag("textGreeting").assertTextEquals("Te llamas Pepe")
+    }
 }
